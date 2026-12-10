@@ -43,6 +43,9 @@ ActionModels_path = dirname(dirname(pathof(ActionModels)))
         # List the julia filenames in the documentation source files folder
         filenames = [glob("*/*.jl", documentation_path); glob("*.jl", documentation_path)]
 
+        # Leave out the IGT example, whose models take hours to sample
+        filenames = filter(filename -> basename(filename) != "example_igt.jl", filenames)
+
         for filename in filenames
             @testset "$(splitpath(filename)[end])" begin
                 include(filename)
