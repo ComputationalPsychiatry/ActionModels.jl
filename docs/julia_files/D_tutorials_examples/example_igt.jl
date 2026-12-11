@@ -132,7 +132,7 @@ using ADTypes: AutoForwardDiff
 adtype = AutoForwardDiff();
 
 #Fit model
-chns = sample_posterior!(model, MCMCThreads(), init_params = :MAP, n_chains = 2, n_samples = 500, adtype = adtype)
+chns = sample_posterior!(model, MCMCThreads(), n_chains = 2, n_samples = 500, adtype = adtype)
 
 # We can now inspect the results of the fitting process.
 # We can plot the posterior distribution over the beta parameters of the regression model.

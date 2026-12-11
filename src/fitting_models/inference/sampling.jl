@@ -1,5 +1,5 @@
 """
-    sample_posterior!(modelfit::ModelFit, parallelization::AbstractMCMC.AbstractMCMCEnsemble = MCMCSerial(); verbose=true, resample=false, save_resume=nothing, init_params=:sample_prior, n_samples=1000, n_chains=2, adtype=AutoForwardDiff(), sampler=NUTS(; adtype=adtype), sampler_kwargs...)
+    sample_posterior!(modelfit::ModelFit, parallelization::AbstractMCMC.AbstractMCMCEnsemble = MCMCSerial(); verbose=true, resample=false, save_resume=nothing, init_params=nothing, n_samples=1000, n_chains=2, adtype=AutoForwardDiff(), sampler=NUTS(; adtype=adtype), sampler_kwargs...)
 
 Sample from the posterior distribution of a fitted model using MCMC.
 
@@ -11,7 +11,7 @@ This function runs MCMC sampling for the provided `ModelFit` object, storing the
 - `verbose::Bool`: Whether to display warnings (default: `true`).
 - `resample::Bool`: Whether to force resampling even if results exist (default: `false`).
 - `save_resume::Union{SampleSaveResume,Nothing}`: Save/resume configuration (default: `nothing`).
-- `init_params::Union{Nothing,Symbol,Vector{Float64},DynamicPPL.AbstractInitStrategy}`: How to initialize the sampler (default: `:sample_prior`).
+- `init_params::Union{Nothing,Symbol,Vector{Float64},DynamicPPL.AbstractInitStrategy}`: How to initialize the sampler (default: `nothing`, the sampler's own default).
 - `n_samples::Integer`: Number of samples per chain (default: `1000`).
 - `n_chains::Integer`: Number of MCMC chains (default: `2`).
 - `adtype`: Automatic differentiation type (default: `AutoForwardDiff()`).
@@ -36,7 +36,7 @@ function sample_posterior!(
     verbose::Bool = true,
     resample::Bool = false,
     save_resume::Union{SampleSaveResume,Nothing} = nothing,
-    init_params::Union{Nothing,Symbol,Vector{Float64},DynamicPPL.AbstractInitStrategy} = :sample_prior,
+    init_params::Union{Nothing,Symbol,Vector{Float64},DynamicPPL.AbstractInitStrategy} = nothing,
     n_samples::Integer = 1000,
     n_chains::Integer = 2,
     adtype = AutoForwardDiff(),
