@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Iowa Gambling Task · ActionModels.jl</title><meta name="title" content="Iowa Gambling Task · ActionModels.jl"/><meta property="og:title" content="Iowa Gambling Task · ActionModels.jl"/><meta property="twitter:title" content="Iowa Gambling Task · ActionModels.jl"/><meta name="description" content="Documentation for ActionModels.jl."/><meta property="og:description" content="Documentation for ActionModels.jl."/><meta property="twitter:description" content="Documentation for ActionModels.jl."/><meta property="og:url" content="https://ComputationalPsychiatry.github.io/ActionModels.jl/generated/example_igt/"/><meta property="twitter:url" content="https://ComputationalPsychiatry.github.io/ActionModels.jl/generated/example_igt/"/><link rel="canonical" href="https://ComputationalPsychiatry.github.io/ActionModels.jl/generated/example_igt/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">ActionModels.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><span class="tocitem">Welcome to ActionModels</span><ul><li><a class="tocitem" href="../../">Welcome to ActionModels!</a></li></ul></li><li><span class="tocitem">Theory</span><ul><li><a class="tocitem" href="../../markdowns/theory/">Computational cognitive modelling</a></li><li><a class="tocitem" href="../../markdowns/references/">References</a></li></ul></li><li><span class="tocitem">User Guide</span><ul><li><a class="tocitem" href="../2_defining_models/">Defining models with ActionModels</a></li><li><a class="tocitem" href="../3_simulation/">Simulating states and behaviour</a></li><li><a class="tocitem" href="../4_model_fitting/">Fitting action models to data</a></li><li><a class="tocitem" href="../5_population_models/">Population models</a></li><li><a class="tocitem" href="../6_workflow_tools/">Tools for Bayesian workflows</a></li><li><a class="tocitem" href="../7_using_submodels/">Using submodels</a></li><li><a class="tocitem" href="../../markdowns/debugging/">Debugging ActionModels</a></li><li><a class="tocitem" href="../../markdowns/full_API/">Full API reference</a></li></ul></li><li><span class="tocitem">Premade Models</span><ul><li><a class="tocitem" href="../rescorla_wagner/">The Rescorla-Wagner</a></li><li><a class="tocitem" href="../pvl_delta/">The PVL-Delta</a></li></ul></li><li><span class="tocitem">Tutorials</span><ul><li><a class="tocitem" href="../example_jget/">Jumping Gaussian Estimation Task</a></li><li class="is-active"><a class="tocitem" href>Iowa Gambling Task</a><ul class="internal"><li><a class="tocitem" href="#Loading-data"><span>Loading data</span></a></li><li><a class="tocitem" href="#Creating-the-model"><span>Creating the model</span></a></li><li><a class="tocitem" href="#Fitting-the-model"><span>Fitting the model</span></a></li><li><a class="tocitem" href="#Comparing-to-a-simple-random-model"><span>Comparing to a simple random model</span></a></li></ul></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>Iowa Gambling Task</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Iowa Gambling Task</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ComputationalPsychiatry/ActionModels.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ComputationalPsychiatry/ActionModels.jl/blob/main/docs/julia_files/D_tutorials_examples/example_igt.jl" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Iowa-Gambling-Task"><a class="docs-heading-anchor" href="#Iowa-Gambling-Task">Iowa Gambling Task</a><a id="Iowa-Gambling-Task-1"></a><a class="docs-heading-anchor-permalink" href="#Iowa-Gambling-Task" title="Permalink"></a></h1><div class="admonition is-info" id="Note-bb127fa5defb45d8"><header class="admonition-header">Note<a class="admonition-anchor" href="#Note-bb127fa5defb45d8" title="Permalink"></a></header><div class="admonition-body"><p>This example is not run when the documentation is built, since its models take hours to sample, so this page shows the code without its results.</p></div></div><p>In this tutorial, we will fit the PVL-Delta model to data from the Iowa Gambling Task (IGT) using the ActionModels package. In the IGT, participants choose cards from four decks, each with different reward and loss probabilities, and must learn over time which decks are advantageous. We will use data from Ahn et al. (2014), which includes healthy controls and participants with heroin or amphetamine addictions. There are more details about the collected data in the <code>docs/example_data/ahn_et_al_2014/ReadMe.txt</code></p><h2 id="Loading-data"><a class="docs-heading-anchor" href="#Loading-data">Loading data</a><a id="Loading-data-1"></a><a class="docs-heading-anchor-permalink" href="#Loading-data" title="Permalink"></a></h2><p>First, we load the ActionModels package. We also load CSV and Dataframes for loading the data, and StatsPlots for plotting the results.</p><pre><code class="language-julia hljs">using ActionModels
+using CSV, DataFrames
+using StatsPlots</code></pre><p>Then we load the ahn et al. (2014) data, which is available in the <code>docs/example_data/ahn_et_al_2014</code> folder.</p><pre><code class="language-julia hljs">#Import data
+data_healthy = CSV.read(
+    joinpath(docs_path, &quot;example_data&quot;, &quot;ahn_et_al_2014&quot;, &quot;IGTdata_healthy_control.txt&quot;),
+    DataFrame,
+)
+data_healthy[!, :clinical_group] .= &quot;1_control&quot;
+data_heroin = CSV.read(
+    joinpath(docs_path, &quot;example_data&quot;, &quot;ahn_et_al_2014&quot;, &quot;IGTdata_heroin.txt&quot;),
+    DataFrame,
+)
+data_heroin[!, :clinical_group] .= &quot;2_heroin&quot;
+data_amphetamine = CSV.read(
+    joinpath(docs_path, &quot;example_data&quot;, &quot;ahn_et_al_2014&quot;, &quot;IGTdata_amphetamine.txt&quot;),
+    DataFrame,
+)
+data_amphetamine[!, :clinical_group] .= &quot;3_amphetamine&quot;
+
+#Combine into one dataframe
+ahn_data = vcat(data_healthy, data_heroin, data_amphetamine)
+ahn_data[!, :subjID] = string.(ahn_data[!, :subjID])
+
+#Make column with total reward
+ahn_data[!, :reward] = Float64.(ahn_data[!, :gain] + ahn_data[!, :loss]);
+
+show(ahn_data)</code></pre><p>For this example, we will subset the data to only include two subjects from each clinical group. This makes the runtime much shorter. Simply skip this step if you want to use the full dataset.</p><pre><code class="language-julia hljs">ahn_data =
+    filter(row -&gt; row[:subjID] in [&quot;103&quot;, &quot;117&quot;, &quot;105&quot;, &quot;136&quot;, &quot;130&quot;, &quot;149&quot;], ahn_data);</code></pre><h2 id="Creating-the-model"><a class="docs-heading-anchor" href="#Creating-the-model">Creating the model</a><a id="Creating-the-model-1"></a><a class="docs-heading-anchor-permalink" href="#Creating-the-model" title="Permalink"></a></h2><p>Then we construct the model to be fitted to the data. We use the PVL-Delta action model, which is a classic model for the IGT. The PVL-Delta is a type of reinfrocement learning model that learns the expected value for each of the decks in the IGT. First, the observed reward is transformed with a prospect theory-based utlity curve. This means that the subjective value of a reward increses sub-linearly with reward magnitute, and that losses are weighted more heavily than gains. The expected value of each deck is then updated using a Rescorla-Wagner-like update rule. Finally, the probability of selecting each deck is calculated using a softmax function over the expected values of the decks, scaled by an inverse action noise parameter. In summary, the PVL-Delta has four parameters: the learning rate <span>$\alpha$</span>, the reward sensitivity <span>$A$</span>, the loss aversion <span>$w$</span>, and the action noise <span>$\beta$</span>. See the <a href>section on the PVL-Delta premade model</a> in the documentation for more details.</p><p>We create the PVL-Delta using the premade model from ActionModels. We specify the number of decks, and also that actions are selected before the expected values are updated. This is because in the IGT, at least as structured in this dataset, participants select a deck before they receive the reward and update expectations.</p><pre><code class="language-julia hljs">action_model = ActionModel(PVLDelta(n_options = 4, act_before_update = true))</code></pre><p>We then specify which column in the data corresponds to the action (deck choice) and which columns correspond to the observations (deck and reward). We also specify the columns that uniquely identify each session.</p><pre><code class="language-julia hljs">action_cols = :deck
+observation_cols = (chosen_option = :deck, reward = :reward)
+session_cols = :subjID;</code></pre><p>Finally, we create the full model. We use a hierarchical regression model to predict the parameters of the PVL-Delta model based on the clinical group (healthy, heroin, or amphetamine). First, we will set appropriate priors for the regression coefficients. For the action noise and the loss aversion, the outcome of the regression will be exponentiated before it is used in the model, so pre-transformed outcomes around 2 (exp(2) ≈ 7) are among the most extreme values to be expected. For the learning rate and reward sensitivity, we will use a logistic transformation, so pre-transformed outcomes around around 5 (logistic(5) ≈ 0.993) are among the most extreme values to be expected.</p><pre><code class="language-julia hljs">regression_prior = RegressionPrior(
+    β = [Normal(0, 0.2), Normal(0, 0.3), Normal(0,0.3)],
+    σ = truncated(Normal(0, 0.3), lower = 0),
+)
+
+plot(regression_prior.β[1], label = &quot;Intercept&quot;)
+plot!(regression_prior.β[2], label = &quot;Effect of clinical group&quot;)
+plot!(regression_prior.σ, label = &quot;Random intercept std&quot;)
+title!(&quot;Regression priors for the Rescorla-Wagner model&quot;)
+xlabel!(&quot;Regression coefficient&quot;)
+ylabel!(&quot;Density&quot;)</code></pre><p>We can now create the popluation model, and finally create the full model object.</p><pre><code class="language-julia hljs">population_model = [
+    Regression(
+        @formula(learning_rate ~ clinical_group + (1 | subjID)),
+        logistic,
+        regression_prior,
+    ),
+    Regression(
+        @formula(reward_sensitivity ~ clinical_group + (1 | subjID)),
+        logistic,
+        regression_prior,
+    ),
+    Regression(
+        @formula(loss_aversion ~ clinical_group + (1 | subjID)),
+        exp,
+        regression_prior,
+    ),
+    Regression(
+        @formula(action_noise ~ clinical_group + (1 | subjID)),
+        exp,
+        regression_prior,
+    ),
+]
+
+model = create_model(
+    action_model,
+    population_model,
+    ahn_data,
+    action_cols = action_cols,
+    observation_cols = observation_cols,
+    session_cols = session_cols,
+)</code></pre><h2 id="Fitting-the-model"><a class="docs-heading-anchor" href="#Fitting-the-model">Fitting the model</a><a id="Fitting-the-model-1"></a><a class="docs-heading-anchor-permalink" href="#Fitting-the-model" title="Permalink"></a></h2><p>We are now ready to fit the model to the data. For this model, we will use the ForwardDiff automatic differentiation backend, which is the default, and which is faster for this model than the reverse-mode backends that work with it. Additionally, to keep the runtime of this tutorial short, we will only fit two chains with 500 samples. We will pass <code>MCMCThreas()</code> in order to parallelize the sampling across the two chains. This should take up to 10-15 minutes on a standard laptop. Switch to only a single thread for a learer progress bar.</p><pre><code class="language-julia hljs">#Set AD backend
+using ADTypes: AutoForwardDiff
+adtype = AutoForwardDiff();
+
+#Fit model
+chns = sample_posterior!(model, MCMCThreads(), n_chains = 2, n_samples = 500, adtype = adtype)</code></pre><p>We can now inspect the results of the fitting process. We can plot the posterior distribution over the beta parameters of the regression model. We can see indications of lower reward sensitivity and lower loss aversion, as well as higher action noise, in the heroin and amphetamine groups compared to the healthy controls. Note that the posteriors would be more if we ha used the full dataset.</p><pre><code class="language-julia hljs">plot(
+    plot(
+        plot(
+            title = &quot;Learning rate&quot;,
+            grid = false,
+            showaxis = false,
+            bottom_margin = -30Plots.px,
+        ),
+        density(
+            chns[Symbol(&quot;learning_rate.β[2]&quot;)],
+            title = &quot;Heroin&quot;,
+            label = nothing,
+        ),
+        density(
+            chns[Symbol(&quot;learning_rate.β[3]&quot;)],
+            title = &quot;Amphetamine&quot;,
+            label = nothing,
+        ),
+        layout = @layout([A{0.01h}; [B C]])
+    ),
+    plot(
+        plot(
+            title = &quot;Reward sensitivity&quot;,
+            grid = false,
+            showaxis = false,
+            bottom_margin = -50Plots.px,
+        ),
+        density(
+            chns[Symbol(&quot;reward_sensitivity.β[2]&quot;)],
+            label = nothing,
+        ),
+        density(
+            chns[Symbol(&quot;reward_sensitivity.β[3]&quot;)],
+            label = nothing,
+        ),
+        layout = @layout([A{0.01h}; [B C]])
+    ),
+    plot(
+        plot(
+            title = &quot;Loss aversion&quot;,
+            grid = false,
+            showaxis = false,
+            bottom_margin = -50Plots.px,
+        ),
+        density(
+            chns[Symbol(&quot;loss_aversion.β[2]&quot;)],
+            label = nothing,
+        ),
+        density(
+            chns[Symbol(&quot;loss_aversion.β[3]&quot;)],
+            label = nothing,
+        ),
+        layout = @layout([A{0.01h}; [B C]])
+    ),
+    plot(
+        plot(
+            title = &quot;Action noise&quot;,
+            grid = false,
+            showaxis = false,
+            bottom_margin = -50Plots.px,
+        ),
+        density(
+            chns[Symbol(&quot;action_noise.β[2]&quot;)],
+            label = nothing,
+        ),
+        density(
+            chns[Symbol(&quot;action_noise.β[3]&quot;)],
+            label = nothing,
+        ),
+        layout = @layout([A{0.01h}; [B C]])
+    ),
+    layout = (4,1), size = (800, 1000),
+)</code></pre><p>We can also extract the session parameters from the model.</p><pre><code class="language-julia hljs">session_parameters = get_session_parameters!(model);
+
+#TODO: plot the session parameters</code></pre><p>And we can extract a dataframe with the median of the posterior for each session parameter</p><pre><code class="language-julia hljs">parameters_df = summarize(session_parameters, median)
+show(parameters_df)</code></pre><p>We can also look at the implied state trajectories, in this case the expected value.</p><pre><code class="language-julia hljs">state_trajectories = get_state_trajectories!(model, :expected_value);
+
+#TODO: plot the state trajectories</code></pre><p>These can also be summarized in a dataframe, for downstream analysis.</p><pre><code class="language-julia hljs">states_df = summarize(state_trajectories, median)
+show(states_df)</code></pre><h2 id="Comparing-to-a-simple-random-model"><a class="docs-heading-anchor" href="#Comparing-to-a-simple-random-model">Comparing to a simple random model</a><a id="Comparing-to-a-simple-random-model-1"></a><a class="docs-heading-anchor-permalink" href="#Comparing-to-a-simple-random-model" title="Permalink"></a></h2><p>We can also compare the PVL-Delta to a simple random model, which randomly samples actions from a fixed Categorical distribution.</p><pre><code class="language-julia hljs">function categorical_random(
+    attributes::ModelAttributes,
+    chosen_option::Int64,
+    reward::Float64,
+)
+
+    action_probabilities = load_parameters(attributes).action_probabilities
+
+    return Categorical(action_probabilities)
+end
+
+action_model = ActionModel(
+    categorical_random,
+    observations = (chosen_option = Observation(Int64), reward = Observation()),
+    actions = (; deck = Action(Categorical)),
+    parameters = (; action_probabilities = Parameter([0.3, 0.3, 0.3, 0.1])),
+)</code></pre><h3 id="Fitting-the-model-2"><a class="docs-heading-anchor" href="#Fitting-the-model-2">Fitting the model</a><a class="docs-heading-anchor-permalink" href="#Fitting-the-model-2" title="Permalink"></a></h3><p>For this model, we use an independent session population model. We set the prior for the action probabilities to be a Dirichlet distribution, which is a common prior for categorical distributions.</p><pre><code class="language-julia hljs">population_model = (; action_probabilities = Dirichlet([1, 1, 1, 1]),)
+
+simple_model = create_model(
+    action_model,
+    population_model,
+    ahn_data,
+    action_cols = action_cols,
+    observation_cols = observation_cols,
+    session_cols = session_cols,
+)
+
+#Set AD backend
+using ADTypes: AutoForwardDiff
+adtype = AutoForwardDiff();
+
+#Fit model
+chns = sample_posterior!(simple_model, n_chains = 1, n_samples = 500, adtype = adtype)
+
+#TODO: plot the results</code></pre><p>We can also compare how well the PVL-Delta model fits the data compared to the simple random model.</p><pre><code class="language-julia hljs">#TODO: model comparison</code></pre><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../example_jget/">« Jumping Gaussian Estimation Task</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 13:42">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
